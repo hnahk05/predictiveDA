@@ -38,3 +38,5 @@ scripts/extension/*
 .env.*
 !.env.example
 .ssh/
+
+!scripts/extension/run_gated_fusion_pems08.py

@@ -1,0 +1,10 @@
+{
+  "status": "LOCKED_BEFORE_TEST",
+  "deployment_seed": 0,
+  "seed_rule": "predeclared seed 0; no test-based selection",
+  "seed_best_epochs": {
+    "0": 20,
+    "1": 19,
+    "2": 11
+  }
+}

@@ -1,5 +1,7 @@
 # C0–C8: hồ sơ thực nghiệm residual head PEMS08
 
+Gated Time-Aware Fusion là một thí nghiệm mở rộng riêng, không thuộc pipeline residual head C0–C8. Mã và kết quả của nó nằm tại [`scripts/extension/run_gated_fusion_pems08.py`](../scripts/extension/run_gated_fusion_pems08.py) và [`results/extension/gated_fusion_v1/`](../results/extension/gated_fusion_v1/). Phạm vi, kết quả hỗn hợp và giới hạn được ghi trong báo cáo của thí nghiệm đó.
+
 Đây là hướng dẫn code/bằng chứng, không phải báo cáo học thuật. Kết quả lịch sử trước lần tiếp tục được giữ trong `README_before_v2.md`, `status_before_v2.json`, `writing_guide_before_v2.md`.
 
 | Bước | Trạng thái |

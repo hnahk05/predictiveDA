@@ -1,0 +1,41 @@
+{
+  "status": "LOCKED_BEFORE_TEST",
+  "method": "Gated Time-Aware Fusion",
+  "scope": "Frozen checkpoint and branch representations; train new gate and forecast head only; not end-to-end retraining",
+  "features": "H_short 128 + H_long 128 + relative daily/weekly phase sin/cos (4)",
+  "gate": "sigmoid(Linear(260,128)); shared over sensors; channel-wise gate",
+  "fusion": "G*H_short + (1-G)*H_long",
+  "forecast_head": "Linear(128,128)-ReLU-Linear(128,12)",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "max_epochs": 50,
+  "patience": 6,
+  "batch_size": 64,
+  "optimizer": "Adam",
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "loss": "unmasked MAE in original Flow units",
+  "checkpoint_selection": "minimum validation interior MAE over all 12 horizons, per seed",
+  "validation_mask": "exclude labels outside train-end and test-origin interior, following extension_C0_C8 valid_mask",
+  "test_selection": "none; deployment seed 0 declared before test evaluation",
+  "bootstrap": {
+    "unit": "contiguous window blocks",
+    "block_length_windows": 12,
+    "repetitions": 2000
+  },
+  "caveat": "The frozen author checkpoint was selected by its original validation protocol; this experiment isolates fusion with fixed representations.",
+  "checkpoint_sha256": "d3b8b3fa9f988c5018266e84f24397c24a60311024c08ad7f7bd531020bab55d",
+  "pretrained_sha256": "4b7efb021ce4b432347f46f4197ab8dbab9f01c7e0a0265f81a764cb1633a73e",
+  "script_sha256": "93fa149a698bae88dbad160cd625dd69bfb69f58560c3166f4c89d173f577151",
+  "data_fingerprint": "8c08179993c5fa112e3cceb54c97b60f6c69b052bfc883899d57d5d89aabd166",
+  "device": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "pretest_code_correction": {
+    "previous_script_sha256": "42929f335d563fc597744363ed788f2873045be79bf50eeeecfdbacca8f5682a",
+    "current_script_sha256": "93fa149a698bae88dbad160cd625dd69bfb69f58560c3166f4c89d173f577151",
+    "reason": "Fixed metric mask broadcasting during validation result finalization before opening test; training/selection protocol unchanged.",
+    "test_was_opened_before_correction": false
+  }
+}
