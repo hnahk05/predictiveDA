@@ -1,0 +1,6 @@
+{
+  "windows_checked": 512,
+  "max_abs_diff_flow": 0.000457763671875,
+  "mean_abs_diff_flow": 2.257591040688567e-05,
+  "note": "Cached features (float32, CUDA) + epoch-68 downstream weights on CPU vs original full-forward export"
+}

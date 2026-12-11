@@ -1,0 +1,488 @@
+{
+  "reproduced_LSTTN_epoch68": {
+    "3": {
+      "MAE": 13.399619260490066,
+      "RMSE": 21.644650710685536,
+      "MAPE_percent": 8.99170581096857
+    },
+    "6": {
+      "MAE": 14.193402826173399,
+      "RMSE": 23.488660828367948,
+      "MAPE_percent": 9.927706264957886
+    },
+    "12": {
+      "MAE": 15.388007023240036,
+      "RMSE": 25.568519412966644,
+      "MAPE_percent": 11.37805625658586
+    },
+    "avg": {
+      "MAE": 14.171385322524879,
+      "RMSE": 23.3837467259266,
+      "MAPE_percent": 9.964524711750164
+    }
+  },
+  "paper_LSTTN": {
+    "3": {
+      "MAE": 13.17,
+      "RMSE": 20.78,
+      "MAPE_percent": 8.63
+    },
+    "6": {
+      "MAE": 13.71,
+      "RMSE": 21.89,
+      "MAPE_percent": 9.09
+    },
+    "12": {
+      "MAE": 14.54,
+      "RMSE": 23.47,
+      "MAPE_percent": 9.77
+    }
+  },
+  "groups": {
+    "base_ft": {
+      "label": "Huấn luyện tiếp LSTTN (không thêm thành phần)",
+      "seeds": [
+        0
+      ],
+      "best_epochs": [
+        27
+      ],
+      "best_val": [
+        14.592832565307617
+      ],
+      "trainable_parameters": 481412,
+      "seconds_per_epoch": 35.3016249441,
+      "train_wall_seconds": 1059.048748323,
+      "3": {
+        "MAE": {
+          "mean": 13.348105293001366,
+          "std": 0.0
+        },
+        "RMSE": {
+          "mean": 21.61660441489288,
+          "std": 0.0
+        },
+        "MAPE_percent": {
+          "mean": 8.776046768651783,
+          "std": 0.0
+        },
+        "dMAE_vs_reproduced_percent": -0.3844435165452298
+      },
+      "6": {
+        "MAE": {
+          "mean": 14.166858403879194,
+          "std": 0.0
+        },
+        "RMSE": {
+          "mean": 23.458489632862335,
+          "std": 0.0
+        },
+        "MAPE_percent": {
+          "mean": 9.513316946989772,
+          "std": 0.0
+        },
+        "dMAE_vs_reproduced_percent": -0.18701943867368565
+      },
+      "12": {
+        "MAE": {
+          "mean": 15.34171452767748,
+          "std": 0.0
+        },
+        "RMSE": {
+          "mean": 25.553029032195973,
+          "std": 0.0
+        },
+        "MAPE_percent": {
+          "mean": 10.733517399790376,
+          "std": 0.0
+        },
+        "dMAE_vs_reproduced_percent": -0.3008349001442534
+      },
+      "avg": {
+        "MAE": {
+          "mean": 14.129809792812102,
+          "std": 0.0
+        },
+        "RMSE": {
+          "mean": 23.35206956538754,
+          "std": 0.0
+        },
+        "MAPE_percent": {
+          "mean": 9.56296873571558,
+          "std": 0.0
+        },
+        "dMAE_vs_reproduced_percent": -0.29337660903689944
+      }
+    },
+    "fix_ft": {
+      "label": "+ Sửa graph conv",
+      "seeds": [
+        0
+      ],
+      "best_epochs": [
+        11
+      ],
+      "best_val": [
+        14.564850807189941
+      ],
+      "trainable_parameters": 481412,
+      "seconds_per_epoch": 34.019230284566675,
+      "train_wall_seconds": 1020.5769085370002,
+      "3": {
+        "MAE": {
+          "mean": 13.320132785116474,
+          "std": 0.0
+        },
+        "RMSE": {
+          "mean": 21.567595709696807,
+          "std": 0.0
+        },
+        "MAPE_percent": {
+          "mean": 8.87925341370471,
+          "std": 0.0
+        },
+        "dMAE_vs_reproduced_percent": -0.5931995068543805
+      },
+      "6": {
+        "MAE": {
+          "mean": 14.112344557176772,
+          "std": 0.0
+        },
+        "RMSE": {
+          "mean": 23.374997269021907,
+          "std": 0.0
+        },
+        "MAPE_percent": {
+          "mean": 9.572167862074298,
+          "std": 0.0
+        },
+        "dMAE_vs_reproduced_percent": -0.5710982066058912
+      },
+      "12": {
+        "MAE": {
+          "mean": 15.248737528282852,
+          "std": 0.0
+        },
+        "RMSE": {
+          "mean": 25.324899210982448,
+          "std": 0.0
+        },
+        "MAPE_percent": {
+          "mean": 10.877919640004421,
+          "std": 0.0
+        },
+        "dMAE_vs_reproduced_percent": -0.9050521925734079
+      },
+      "avg": {
+        "MAE": {
+          "mean": 14.081815226149764,
+          "std": 0.0
+        },
+        "RMSE": {
+          "mean": 23.234503370272204,
+          "std": 0.0
+        },
+        "MAPE_percent": {
+          "mean": 9.631661749803321,
+          "std": 0.0
+        },
+        "dMAE_vs_reproduced_percent": -0.6320489799451434
+      }
+    },
+    "ste_ft": {
+      "label": "+ Embedding không gian-thời gian",
+      "seeds": [
+        0
+      ],
+      "best_epochs": [
+        27
+      ],
+      "best_val": [
+        14.548829078674316
+      ],
+      "trainable_parameters": 508580,
+      "seconds_per_epoch": 37.57939128256667,
+      "train_wall_seconds": 1127.381738477,
+      "3": {
+        "MAE": {
+          "mean": 13.256203763368287,
+          "std": 0.0
+        },
+        "RMSE": {
+          "mean": 21.55935059447761,
+          "std": 0.0
+        },
+        "MAPE_percent": {
+          "mean": 8.829792855178784,
+          "std": 0.0
+        },
+        "dMAE_vs_reproduced_percent": -1.0702953146187744
+      },
+      "6": {
+        "MAE": {
+          "mean": 14.121758375726492,
+          "std": 0.0
+        },
+        "RMSE": {
+          "mean": 23.46140778790328,
+          "std": 0.0
+        },
+        "MAPE_percent": {
+          "mean": 9.656179232914518,
+          "std": 0.0
+        },
+        "dMAE_vs_reproduced_percent": -0.5047728957201958
+      },
+      "12": {
+        "MAE": {
+          "mean": 15.30742676474582,
+          "std": 0.0
+        },
+        "RMSE": {
+          "mean": 25.567055412783628,
+          "std": 0.0
+        },
+        "MAPE_percent": {
+          "mean": 10.901705941560156,
+          "std": 0.0
+        },
+        "dMAE_vs_reproduced_percent": -0.5236562367856856
+      },
+      "avg": {
+        "MAE": {
+          "mean": 14.083848029657354,
+          "std": 0.0
+        },
+        "RMSE": {
+          "mean": 23.347660076041794,
+          "std": 0.0
+        },
+        "MAPE_percent": {
+          "mean": 9.696910695103861,
+          "std": 0.0
+        },
+        "dMAE_vs_reproduced_percent": -0.6177045565784467
+      }
+    },
+    "plus_ft": {
+      "label": "LSTTN+ (sửa graph conv + embedding)",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "best_epochs": [
+        27,
+        25,
+        22
+      ],
+      "best_val": [
+        14.547113418579102,
+        14.560918807983398,
+        14.560641288757324
+      ],
+      "trainable_parameters": 508580,
+      "seconds_per_epoch": 37.3146291875889,
+      "train_wall_seconds": 1119.438875627667,
+      "3": {
+        "MAE": {
+          "mean": 13.239449501193258,
+          "std": 0.012922294634955893
+        },
+        "RMSE": {
+          "mean": 21.57573488621829,
+          "std": 0.0035518072120275766
+        },
+        "MAPE_percent": {
+          "mean": 8.786217084626413,
+          "std": 0.052412809582286064
+        },
+        "dMAE_vs_reproduced_percent": -1.1953306745743353
+      },
+      "6": {
+        "MAE": {
+          "mean": 14.127944002687864,
+          "std": 0.014265101270271077
+        },
+        "RMSE": {
+          "mean": 23.493784848630934,
+          "std": 0.015294304630157957
+        },
+        "MAPE_percent": {
+          "mean": 9.595472614044828,
+          "std": 0.07830690169286117
+        },
+        "dMAE_vs_reproduced_percent": -0.4611918951868632
+      },
+      "12": {
+        "MAE": {
+          "mean": 15.284664567746285,
+          "std": 0.029022619218261523
+        },
+        "RMSE": {
+          "mean": 25.517561162991413,
+          "std": 0.03665596564238443
+        },
+        "MAPE_percent": {
+          "mean": 10.749459928271358,
+          "std": 0.0844952260003952
+        },
+        "dMAE_vs_reproduced_percent": -0.6715779069874084
+      },
+      "avg": {
+        "MAE": {
+          "mean": 14.07390822317132,
+          "std": 0.010508526894262247
+        },
+        "RMSE": {
+          "mean": 23.341555425836507,
+          "std": 0.02156326542471856
+        },
+        "MAPE_percent": {
+          "mean": 9.594894529454308,
+          "std": 0.09672038586990267
+        },
+        "dMAE_vs_reproduced_percent": -0.6878445341445993
+      }
+    },
+    "plus": {
+      "label": "LSTTN+ huấn luyện từ đầu",
+      "seeds": [
+        0
+      ],
+      "best_epochs": [
+        64
+      ],
+      "best_val": [
+        14.844099998474121
+      ],
+      "trainable_parameters": 508580,
+      "seconds_per_epoch": 37.13451581847,
+      "train_wall_seconds": 3713.451581847,
+      "3": {
+        "MAE": {
+          "mean": 13.502123853759235,
+          "std": 0.0
+        },
+        "RMSE": {
+          "mean": 21.806948913729222,
+          "std": 0.0
+        },
+        "MAPE_percent": {
+          "mean": 9.515196833275539,
+          "std": 0.0
+        },
+        "dMAE_vs_reproduced_percent": 0.7649813869817335
+      },
+      "6": {
+        "MAE": {
+          "mean": 14.413772079058417,
+          "std": 0.0
+        },
+        "RMSE": {
+          "mean": 23.96239601170476,
+          "std": 0.0
+        },
+        "MAPE_percent": {
+          "mean": 10.313182493907776,
+          "std": 0.0
+        },
+        "dMAE_vs_reproduced_percent": 1.552617477174989
+      },
+      "12": {
+        "MAE": {
+          "mean": 15.692252579014802,
+          "std": 0.0
+        },
+        "RMSE": {
+          "mean": 26.252280518639317,
+          "std": 0.0
+        },
+        "MAPE_percent": {
+          "mean": 11.357524611651359,
+          "std": 0.0
+        },
+        "dMAE_vs_reproduced_percent": 1.9771602346897454
+      },
+      "avg": {
+        "MAE": {
+          "mean": 14.36880942270138,
+          "std": 0.0
+        },
+        "RMSE": {
+          "mean": 23.79791841174431,
+          "std": 0.0
+        },
+        "MAPE_percent": {
+          "mean": 10.238107041675274,
+          "std": 0.0
+        },
+        "dMAE_vs_reproduced_percent": 1.3931178616864104
+      }
+    }
+  },
+  "ensembles": {
+    "ens_A": {
+      "label": "LSTTN tái hiện + 3 LSTTN+ (fine-tune)",
+      "members": 4,
+      "3": {
+        "MAE": 13.164039881533569,
+        "RMSE": 21.4643018336023,
+        "MAPE_percent": 8.724038915478168
+      },
+      "6": {
+        "MAE": 14.011442018423148,
+        "RMSE": 23.34436681276227,
+        "MAPE_percent": 9.570791438225077
+      },
+      "12": {
+        "MAE": 15.115530946850187,
+        "RMSE": 25.320548368947016,
+        "MAPE_percent": 10.70246005481423
+      },
+      "avg": {
+        "MAE": 13.96044143549011,
+        "RMSE": 23.19806336816464,
+        "MAPE_percent": 9.546254951399899
+      },
+      "dMAE_3_vs_reproduced_percent": -1.7581050205741633,
+      "dMAE_6_vs_reproduced_percent": -1.2820097476181402,
+      "dMAE_12_vs_reproduced_percent": -1.7707041332794882,
+      "dMAE_avg_vs_reproduced_percent": -1.4885198746200312,
+      "dMAE_3_vs_paper_percent": -0.04525526550062109,
+      "dMAE_6_vs_paper_percent": 2.1987018119850266,
+      "dMAE_12_vs_paper_percent": 3.958259606947645
+    },
+    "ens_B": {
+      "label": "ens_A + LSTTN+ huấn luyện từ đầu",
+      "members": 5,
+      "3": {
+        "MAE": 13.118251866475772,
+        "RMSE": 21.37384742501456,
+        "MAPE_percent": 8.771766438324144
+      },
+      "6": {
+        "MAE": 13.968692389984561,
+        "RMSE": 23.283603623939918,
+        "MAPE_percent": 9.621217385780149
+      },
+      "12": {
+        "MAE": 15.068208201027259,
+        "RMSE": 25.271707499668487,
+        "MAPE_percent": 10.70176472305166
+      },
+      "avg": {
+        "MAE": 13.916241296027685,
+        "RMSE": 23.13098008412145,
+        "MAPE_percent": 9.577927890679394
+      },
+      "dMAE_3_vs_reproduced_percent": -2.0998163346620635,
+      "dMAE_6_vs_reproduced_percent": -1.5832034004872986,
+      "dMAE_12_vs_reproduced_percent": -2.078234184126604,
+      "dMAE_avg_vs_reproduced_percent": -1.8004169718796037,
+      "dMAE_3_vs_paper_percent": -0.3929243244056746,
+      "dMAE_6_vs_paper_percent": 1.8868883295737326,
+      "dMAE_12_vs_paper_percent": 3.632793679692292
+    }
+  }
+}

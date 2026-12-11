@@ -28,6 +28,8 @@ scripts/extension/*
 !scripts/extension/verify_graph_conv.py
 !scripts/extension/measure_inference_cost.py
 !scripts/extension/run_perturbation_pems08.py
+!scripts/extension/lsttn_plus/
+scripts/extension/lsttn_plus/__pycache__/
 
 # Local runtime packages, exports and credentials are not source code.
 *.log

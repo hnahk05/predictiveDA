@@ -1,0 +1,67 @@
+% =====================================================================
+% CÁC ĐOẠN SỬA Ở NGOÀI MỤC 4.9. Mỗi khối ghi rõ: tệp, vị trí, thao tác.
+% Đánh số mục theo bản PDF 24022647_DoMaiHang.pdf.
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% [S1] chapters/abtract_vi.tex — CHÈN thành đoạn mới, ngay TRƯỚC \vspace*{1cm}
+% ---------------------------------------------------------------------
+Báo cáo đề xuất thêm LSTTN+, gồm bốn thay đổi. Biểu diễn của Transformer đóng băng được lưu đệm một lần để không phải mã hóa lại lịch sử dài ở mỗi epoch. Mô hình được bổ sung embedding định danh trạm, khung giờ và thứ trong tuần. Phép tích chập đồ thị của nhánh chu kỳ được sửa. Cuối cùng, nhiều mô hình được kết hợp thành ensemble. Trên cùng GPU RTX 3050, một epoch huấn luyện nhanh hơn khoảng 57 lần. LSTTN+ giảm MAE 1,2\%, 0,5\% và 0,7\% so với bản tái hiện; ensemble năm mô hình giảm lần lượt 2,1\%, 1,6\% và 2,1\%, đạt MAE 13,12 ở mốc 15 phút, thấp hơn số liệu công bố của bài gốc.
+
+% ---------------------------------------------------------------------
+% [S2] chapters/abtract_en.tex — CHÈN trước dòng "Keywords"
+% ---------------------------------------------------------------------
+We further propose LSTTN+, which makes four changes. It caches the frozen Transformer representations once instead of re-encoding the long history every epoch. It adds identity embeddings for sensor, time of day and day of week. It fixes the graph contraction in the periodic branch. It combines several models into an ensemble. On the same RTX 3050 GPU, one training epoch is about 57 times faster. LSTTN+ lowers MAE by 1.2\%, 0.5\% and 0.7\% relative to the reproduction, and a five-model ensemble lowers it by 2.1\%, 1.6\% and 2.1\%, reaching 13.12 at 15 minutes, below the value published for the original model.
+
+% Bổ sung từ khóa (cả hai bản): ..., lưu đệm biểu diễn, embedding không gian - thời gian, ensemble
+%                                 ..., representation caching, spatio-temporal embedding, ensemble
+
+% ---------------------------------------------------------------------
+% [S3] Mục 1.3 "Mục tiêu và phạm vi nghiên cứu" — THÊM câu cuối đoạn mục tiêu
+% ---------------------------------------------------------------------
+Ngoài tái hiện, báo cáo đề xuất và đánh giá LSTTN+, một phiên bản giảm chi phí huấn luyện và cải thiện độ chính xác dự báo dựa trên các phát hiện từ phân tích sai số, XAI và kiểm tra mã nguồn.
+
+% ---------------------------------------------------------------------
+% [S4] Mục 1.4 "Cấu trúc báo cáo" — THAY câu mô tả Chương 4 bằng
+% ---------------------------------------------------------------------
+Chương 4 trình bày thực nghiệm tái hiện, phân tích sai số, XAI, chi phí suy luận và đề xuất cải tiến LSTTN+ cùng thí nghiệm ablation.
+
+% ---------------------------------------------------------------------
+% [S5] Mục 4.1 "Câu hỏi nghiên cứu" — THAY "bốn câu hỏi" bằng "năm câu hỏi", THÊM vào cuối đoạn
+% ---------------------------------------------------------------------
+(5) Có thể dựa trên các phát hiện trên để giảm thời gian huấn luyện và giảm sai số dự báo của LSTTN hay không, và thành phần nào đóng góp vào mức cải thiện?
+
+% ---------------------------------------------------------------------
+% [S6] Mục 4.2 — THAY hai chỗ đánh dấu còn sót trong PDF (trang 19)
+% ---------------------------------------------------------------------
+% (a) thay "[NÊU CÁCH XỬ LÝ THEO MÃ: ĐỆM, LẶP HAY BỎ QUA]" bằng:
+được đệm bằng tensor 0 có kích thước 4\,032 bước (lớp \texttt{MTSDataset} trả về \texttt{self.mask}); điều này áp dụng cho 4\,020 cửa sổ đầu tập huấn luyện, khoảng 37,6\% số mẫu huấn luyện, còn mọi cửa sổ xác thực và kiểm thử đều có đủ lịch sử
+% (b) thay "[ĐỘ ĐO XÁC THỰC: NÊU RÕ]" bằng:
+MAE trên toàn bộ tập xác thực, bỏ các nhãn bằng 0 (\texttt{val\_loss} của EasyTorch, đạt 14,668 tại epoch 68)
+
+% ---------------------------------------------------------------------
+% [S7] Mục 4.5 — THAY "MAE ở mốc [XÁC NHẬN MỐC]" bằng "MAE ở mốc 60 phút"
+% ---------------------------------------------------------------------
+
+% ---------------------------------------------------------------------
+% [S8] Mục 4.8 — THAY câu cuối "Do đó, phân tích mã nguồn chỉ xác định ... độ chính xác dự báo." bằng
+% ---------------------------------------------------------------------
+Thí nghiệm huấn luyện đối chứng cho bản sửa được trình bày ở Mục~\ref{sec:ch4-lsttn-plus}.
+
+% ---------------------------------------------------------------------
+% [S9] Mục "Thảo luận" (nay là 4.10) — THAY toàn bộ nội dung bằng
+% ---------------------------------------------------------------------
+Kết quả trên PEMS08 cho thấy LSTTN vượt hai phương pháp đối chứng nhưng vẫn có sai lệch so với bài báo gốc, đặc biệt ở mốc 60 phút. Phân tích sai số chỉ ra sai số không đồng đều theo trạm và theo giờ, cao nhất quanh 7 giờ sáng. Phân tích chi phí cho thấy bộ mã hóa lịch sử dài chiếm phần lớn thời gian xử lý.
+
+LSTTN+ chuyển các phát hiện này thành thay đổi cụ thể. Phát hiện về chi phí dẫn tới việc lưu đệm biểu diễn của Transformer. Nhờ đó, một epoch trên GPU laptop chỉ còn khoảng 36 giây và việc huấn luyện nhiều mô hình trở nên khả thi. Phát hiện về sai số không đồng đều dẫn tới embedding trạm và lịch. Phát hiện ở mã nguồn dẫn tới thí nghiệm sửa phép tích chập đồ thị. Ablation cho thấy từng thành phần chỉ cải thiện ở mức 0,03--0,09 xe, còn ensemble đem lại phần lớn mức giảm sai số. Ensemble B thấp hơn LSTTN tái hiện tại cả 24 khung giờ, với khoảng tin cậy bootstrap nằm hoàn toàn trên 0. Permutation importance trên toàn bộ phần dự báo cho thấy lịch sử dài tác động chủ yếu qua véc-tơ xu hướng dài hạn, còn hai token chu kỳ gần như không được dùng. Đây là gợi ý cho cải tiến tiếp theo: thiết kế lại nhánh chu kỳ thay vì chỉ sửa phép co chỉ số. Khoảng cách tới bài gốc ở mốc 30 và 60 phút vẫn còn; nguyên nhân khả dĩ là khác biệt cấu hình (độ rộng 96, ẩn 32/32 so với 64, 4/4) và việc chỉ có một checkpoint backbone.
+
+% ---------------------------------------------------------------------
+% [S10] chapters/conclusion.tex — THÊM vào cuối đoạn "Kết quả đạt được"
+% ---------------------------------------------------------------------
+Báo cáo đề xuất LSTTN+. Phương pháp lưu đệm biểu diễn của Transformer đóng băng giúp một epoch huấn luyện trên RTX 3050 nhanh hơn khoảng 57 lần (36 giây so với khoảng 2\,104 giây) mà không đổi dự báo của mô hình. Bổ sung embedding trạm và lịch, sửa phép tích chập đồ thị và huấn luyện tiếp từ checkpoint giúp MAE giảm còn 13,24, 14,13 và 15,29 xe (trung bình 3 seed). Ensemble năm mô hình đạt 13,12, 13,97 và 15,07 xe, giảm 2,1\%, 1,6\% và 2,1\% so với bản tái hiện; MAE ở mốc 15 phút thấp hơn số liệu bài gốc. Phân tích XAI bằng hoán vị đặc trưng trên toàn bộ phần dự báo cho thấy nhánh chu kỳ gần như không được sử dụng, còn embedding trạm học được mức lưu lượng nền của từng trạm (tương quan $-0{,}92$).
+
+% [S11] conclusion.tex — đoạn "Hạn chế": THAY câu "Phân tích XAI chỉ giới hạn ở residual head, chưa giải thích toàn bộ LSTTN." bằng
+Phân tích XAI đã mở rộng sang toàn bộ phần dự báo của LSTTN+ nhưng vẫn là phép thử độ nhạy, không phải phân tích nhân quả. Các thành viên của ensemble dùng chung một checkpoint backbone. Ở mốc 30 và 60 phút, kết quả vẫn kém bài gốc lần lượt 1,9\% và 3,6\%.
+
+% [S12] conclusion.tex — đoạn "Hướng phát triển": THAY bằng
+Các hướng tiếp theo gồm thiết kế lại nhánh chu kỳ vốn gần như không được sử dụng, huấn luyện lại backbone với nhiều hạt giống để tăng tính đa dạng của ensemble, kiểm tra cách chia dữ liệu không trùng thời điểm đích và áp dụng quy trình lưu đệm cho METR-LA, PEMS04 và PEMS-BAY. Thời gian huấn luyện đã giảm đủ để chạy các bộ dữ liệu này trên GPU laptop.

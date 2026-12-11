@@ -1,0 +1,38 @@
+{
+  "device": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "warmup": 3,
+  "reps": 10,
+  "original_train_step": [
+    {
+      "batch": 2,
+      "train_step_ms": 332.29165459979413,
+      "train_step_ms_std": 8.73991403169154,
+      "train_ms_per_window": 166.14582729989706,
+      "eval_forward_ms": 248.47227030022623,
+      "eval_ms_per_window": 124.23613515011311,
+      "peak_train_GiB": 1.5666279792785645
+    },
+    {
+      "batch": 4,
+      "train_step_ms": 624.1826179997588,
+      "train_step_ms_std": 2.884752335596131,
+      "train_ms_per_window": 156.0456544999397,
+      "eval_forward_ms": 487.2906299002352,
+      "eval_ms_per_window": 121.8226574750588,
+      "peak_train_GiB": 3.120910167694092
+    }
+  ],
+  "inference": {
+    "lsttn_original_batch1_ms": 128.5052993996942,
+    "lsttn_plus_full_batch1_ms": 121.16370860021561,
+    "lsttn_plus_head_only_batch1_ms": 10.261983800228336
+  },
+  "estimate_rtx3050": {
+    "original_seconds_per_epoch_extrapolated": 2104.2299223628897,
+    "original_100_epochs_hours": 58.45083117674693,
+    "plus_cache_one_time_seconds": 2346.3248796,
+    "plus_seconds_per_epoch_measured": 37.13451581847,
+    "plus_100_epochs_plus_cache_hours": 1.6832712392908333,
+    "note": "Original per-epoch time extrapolated from timed steps (data loading excluded); A6000 log of the real run: 468.5 s train + 127.3 s val per epoch."
+  }
+}
