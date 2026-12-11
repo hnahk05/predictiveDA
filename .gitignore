@@ -42,3 +42,6 @@ scripts/extension/lsttn_plus/__pycache__/
 .ssh/
 
 !scripts/extension/run_gated_fusion_pems08.py
+
+# Personal oral-exam study notes
+PHAN_TICH_VAN_DAP.md
